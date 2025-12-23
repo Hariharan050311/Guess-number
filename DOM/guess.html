@@ -1,0 +1,30 @@
+<h1>Guess the number</h1>
+<input type="number" id="num" >
+<button onclick="clk()">Click</button>
+
+<p id="result">You are Right/wrong</p>
+<p id="score">score : 10</p>
+
+
+
+<script>
+    let guessnum = document.getElementById("num")
+    let result = document.getElementById("result")
+    let resultnumber = Math.floor(Math.random()*10)+1
+    console.log("Random number:", resultnumber);
+    let score=document.getElementById("score")
+    let currentScore=10
+
+    function clk(){
+        let eneternumber = guessnum.value
+        if(eneternumber == resultnumber){
+            result.textContent = "Right"
+            // alert("You won")
+        }
+        else{
+            currentScore = currentScore - 1
+            score.textContent = "score : " + currentScore
+            result.textContent = "Wrong"
+        }
+    }
+</script>
